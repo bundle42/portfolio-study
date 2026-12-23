@@ -4,6 +4,7 @@ import { categories } from "@/data/categories";
 import { HeaderNav, HeaderNavFallback } from "./header-nav";
 import { Suspense } from "react";
 import { MobileMenu } from "./mobile-menu";
+import { SearchDialog } from "./search-dialog";
 
 // 메뉴 다섯 개 — 분야 세 개 + 전체 작업 + 소개
 const navItems = [
@@ -24,7 +25,7 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          className="shrink-0 text-2xl font-black uppercase italic tracking-tight text-primary"
+          className="font-galmuri shrink-0 text-2xl font-black uppercase italic tracking-tight text-primary"
         >
           {profile.siteName}
         </Link>
@@ -36,7 +37,10 @@ export function SiteHeader() {
           </Suspense>
         </nav>
 
-        <MobileMenu items={navItems} />
+        <div className="ml-auto flex items-center gap-3 sm:gap-5">
+          <SearchDialog />
+          <MobileMenu items={navItems} />
+        </div>
       </div>
     </header>
   );
